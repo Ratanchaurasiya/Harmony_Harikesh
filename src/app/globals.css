@@ -1,0 +1,658 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════
+   HARMONY HARIKESH — DESIGN SYSTEM
+   Warm architectural ivory, ink and bronze-gold.
+   ══════════════════════════════════════════════════════ */
+
+:root {
+  /* Backgrounds */
+  --color-bg: #F7F4EE;
+  --color-surface: #EFEAE0;
+  --color-surface-alt: #E7E0D3;
+
+  /* Typography (all text tokens meet WCAG AA on --color-bg) */
+  --color-text: #17191B;
+  --color-text-muted: #5F5A52;
+  --color-text-light: #7D766B;
+
+  /* Accents — champagne gold for fills/lines, darker bronze ink for gold text on light grounds */
+  --color-accent: #C9A46A;
+  --color-accent-dark: #A6834B;
+  --color-accent-ink: #7A5C34;
+  --color-gold: #D4AF37;
+
+  /* Structural */
+  --color-line: #DDD5C7;
+  --color-dark: #17191B;
+  --color-dark-surface: #101820;
+  --color-night: #101820;
+
+  /* Spacing */
+  --section-padding: clamp(4.5rem, 9vw, 9rem);
+  --content-max: 1400px;
+  --content-narrow: 960px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --header-h: 4.5rem;
+
+  /* Shape & depth */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
+  --shadow-soft: 0 1px 2px rgb(26 26 26 / 0.04), 0 8px 24px -12px rgb(26 26 26 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(26 26 26 / 0.05), 0 24px 60px -24px rgb(26 26 26 / 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 5.5rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-muted: var(--color-text-muted);
+  --color-light: var(--color-text-light);
+  --color-accent: var(--color-accent);
+  --color-accent-dark: var(--color-accent-dark);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-gold: var(--color-gold);
+  --color-line: var(--color-line);
+  --color-dark: var(--color-dark);
+  --color-dark-surface: var(--color-dark-surface);
+  --color-night: var(--color-night);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --ease-premium: var(--ease-out);
+}
+
+/* ── Base Styles ─────────────────────────────────────── */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: var(--header-h);
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  line-height: 1.6;
+  overflow-x: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Preserve full text selection and input editing inside form controls */
+input,
+textarea,
+select,
+[contenteditable='true'] {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-dark);
+}
+
+/* Visible, consistent keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img,
+picture,
+svg,
+video {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Skip link — hidden until focused */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-dark);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ── Typography ──────────────────────────────────────── */
+
+.heading-editorial {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.heading-display {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* Small uppercase label above headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-accent-ink);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.eyebrow-light {
+  color: var(--color-accent);
+}
+
+.text-metadata {
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.text-caption {
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+.text-lead {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  font-weight: 300;
+  text-wrap: pretty;
+}
+
+/* ── Layout Utilities ────────────────────────────────── */
+
+.section-padding {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.content-max {
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.content-narrow {
+  max-width: var(--content-narrow);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ── Architectural Rules ─────────────────────────────── */
+
+.rule-horizontal {
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.rule-accent {
+  width: 3rem;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.95rem 1.9rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.4s var(--ease-out),
+    background-color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.btn:hover svg.btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Gold fill with dark ink text: 6.7:1 contrast */
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-dark);
+  box-shadow: 0 10px 30px -12px rgb(192 154 107 / 0.7);
+}
+
+.btn-primary:hover {
+  background: var(--color-dark);
+  color: #fff;
+  box-shadow: 0 14px 34px -14px rgb(26 26 26 / 0.55);
+}
+
+.btn-dark {
+  background: var(--color-dark);
+  color: #fff;
+}
+
+.btn-dark:hover {
+  background: var(--color-accent);
+  color: var(--color-dark);
+}
+
+.btn-outline {
+  border-color: rgb(44 44 44 / 0.25);
+  color: var(--color-text);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-dark);
+  background: var(--color-dark);
+  color: #fff;
+}
+
+.btn-glass {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-glass:hover {
+  background: #fff;
+  color: var(--color-dark);
+  border-color: #fff;
+}
+
+.btn-whatsapp {
+  background: #1E8E4E;
+  color: #fff;
+  box-shadow: 0 10px 28px -12px rgb(30 142 78 / 0.65);
+}
+
+.btn-whatsapp:hover {
+  background: #17743F;
+  color: #fff;
+}
+
+/* Text link with animated underline */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out), color 0.3s ease;
+}
+
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* ── Surfaces ────────────────────────────────────────── */
+
+.glass {
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.glass-dark {
+  background: rgb(7 10 16 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Image frames: warm placeholder tone while images stream in, gentle zoom on hover */
+.media-frame {
+  /* Position comes from utilities (relative/absolute) so layouts can override it */
+  overflow: hidden;
+  /* Static warm placeholder (no infinite animation → no idle repaints) */
+  background: linear-gradient(135deg, var(--color-surface-alt), var(--color-surface));
+}
+
+.media-frame > img,
+.media-frame > video {
+  transition: transform 1.2s var(--ease-out), opacity 0.6s ease;
+}
+
+.media-zoom:hover > img {
+  transform: scale(1.045);
+}
+
+/* Gradient + noise atmospherics for dark sections */
+.bg-atmosphere {
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgb(192 154 107 / 0.14), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgb(192 154 107 / 0.08), transparent 70%),
+    var(--color-dark-surface);
+}
+
+/* ── Header Animation States ─────────────────────────── */
+
+.header-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+.header-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+/* Keep the header reachable for keyboard users even during cinematic chapters */
+.header-hidden:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Reading progress hairline (CSS scroll-driven; no JS) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 120;
+  background: linear-gradient(90deg, var(--color-accent-dark), var(--color-accent), var(--color-gold));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes grow-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Cinematic Video ─────────────────────────────────── */
+
+.video-cinematic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-cinematic::-webkit-media-controls {
+  display: none !important;
+}
+
+/* ── WhatsApp Hide During Cinematic ──────────────────── */
+
+.whatsapp-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(1rem);
+  transition: all 0.4s ease;
+}
+
+/* ── Quote Styling ───────────────────────────────────── */
+
+.quote-editorial {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  line-height: 1.35;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.quote-mark {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--color-accent);
+  opacity: 0.7;
+}
+
+/* ── Urvashi Layer ───────────────────────────────────── */
+
+#urvashi-character-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+}
+
+/* ── Hero scroll cue ─────────────────────────────────── */
+
+.scroll-cue-line {
+  position: relative;
+  width: 1px;
+  height: 3rem;
+  background: rgb(255 255 255 / 0.2);
+  overflow: hidden;
+}
+
+.scroll-cue-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 100%;
+  height: 50%;
+  background: var(--color-accent);
+  animation: scroll-cue 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-cue {
+  to {
+    top: 100%;
+  }
+}
+
+/* Slow pulse ring for map marker / live badges */
+.pulse-ring {
+  animation: pulse-ring 2.4s var(--ease-out) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Lightbox entrance */
+.lightbox-enter {
+  animation: lightbox-in 0.45s var(--ease-out);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Smooth multi-page route entrance (opacity-only so position:fixed never loses viewport context) */
+.page-enter {
+  animation: page-fade-in 0.4s var(--ease-out) both;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hide scrollbars on horizontal strips while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Reduced Motion ──────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Scroll-revealed content must be fully visible without JS motion */
+  .tower-reveal-mask,
+  .reveal-content-container,
+  .return-backdrop-text {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* ── GSAP Pin Spacer Overrides ───────────────────────── */
+
+.pin-spacer {
+  /* Prevent pin spacers from causing horizontal overflow */
+  max-width: 100vw !important;
+  overflow: hidden;
+}
