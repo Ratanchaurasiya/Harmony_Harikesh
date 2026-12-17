@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { CONTACT, MEDIA, SITE } from '@/lib/constants';
+import { trackGtmEvent } from '@/lib/gtm';
 import {
   ACTION_CONFIG,
   CONTACT_METHODS,
@@ -107,6 +108,11 @@ export default function UnifiedContactForm({
       setSubmitError(result.error);
       return;
     }
+
+    trackGtmEvent('generate_lead', {
+      lead_action: action,
+      lead_source: source ?? 'Website Form',
+    });
 
     setSubmittedValues(snapshot);
     setValues(createInitialFormValues(action, initialInquiryType));

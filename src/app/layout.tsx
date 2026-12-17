@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppConcierge from "@/components/WhatsAppConcierge";
@@ -7,6 +8,7 @@ import PageShell from "@/components/common/PageShell";
 import ContentProtection from "@/components/common/ContentProtection";
 import { ContactModalProvider } from "@/components/contact/ContactModalProvider";
 import { CONTACT, MEDIA, SITE, SITE_URL } from "@/lib/constants";
+import { GTM_ID } from "@/lib/gtm";
 import "./globals.css";
 
 const inter = Inter({
@@ -104,7 +106,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
     >
+      {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {GTM_ID ? (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(GTM_ID)}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        ) : null}
         <ContentProtection />
         <a href="#main" className="skip-link">
           Skip to content

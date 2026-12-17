@@ -19,6 +19,7 @@ npm run lint
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL used for canonical, Open Graph, sitemap and structured-data URLs (e.g. `https://www.example.com`). On Vercel it falls back to the production domain automatically. |
+| `NEXT_PUBLIC_GTM_ID` | Optional Google Tag Manager container ID (e.g. `GTM-XXXXXXX`) loaded via `@next/third-parties/google`. |
 
 ## Project structure
 
