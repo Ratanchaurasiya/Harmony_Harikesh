@@ -65,6 +65,7 @@ export const HIGHLIGHTS = [
 
 export const MEDIA = {
   logo: '/media/website-images/Logo.webp',
+  developerLogo: '/media/website-images/advaitya-projects-logo.png',
   heroBackgroundVideo:
     '/media/Video/UR%20x%20Harmony%20Harikesh%20-%2016x9%20-%20With%20Logo.mp4',
   brochurePdf: '/media/brochure/HARMONY%20HARIKESH%20(2).pdf',

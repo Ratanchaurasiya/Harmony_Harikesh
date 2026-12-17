@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useContactModal } from '@/components/contact/ContactModalProvider';
+import DeveloperLogo from '@/components/common/DeveloperLogo';
 import { CONTACT, MEDIA, NAV_ITEMS, ROUTES, SITE } from '@/lib/constants';
 
 /**
@@ -99,6 +100,15 @@ export default function Header() {
               Harikesh
             </span>
           </span>
+          <span
+            aria-hidden="true"
+            className="hidden sm:block h-6 w-px bg-white/20 mx-0.5 md:mx-1"
+          />
+          <DeveloperLogo
+            decorative
+            preload
+            className="hidden sm:block h-3.5 md:h-4 w-auto opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -219,9 +229,12 @@ export default function Header() {
               <PhoneIcon />
               Call {CONTACT.phoneDisplay}
             </a>
-            <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/50 text-center mt-2">
-              RERA: {SITE.rera}
-            </p>
+            <div className="mt-3 flex flex-col items-center gap-2">
+              <DeveloperLogo className="h-3.5 w-auto opacity-80" />
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/50 text-center">
+                RERA: {SITE.rera}
+              </p>
+            </div>
           </div>
         </nav>
       </div>

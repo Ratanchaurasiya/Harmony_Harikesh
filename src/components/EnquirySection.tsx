@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import UnifiedContactForm from '@/components/contact/UnifiedContactForm';
 import { useContactModal } from '@/components/contact/ContactModalProvider';
+import DeveloperLogo from '@/components/common/DeveloperLogo';
 import { CONTACT, MAPS_URL, SITE } from '@/lib/constants';
 import type { ContactAction } from '@/lib/contactForm';
 
@@ -60,7 +61,7 @@ export default function EnquirySection({
                   <p className="heading-editorial text-2xl text-white leading-snug">
                     {SITE.name} Sales Desk
                   </p>
-                  <p className="text-xs text-white/60 mt-0.5">{SITE.developer}</p>
+                  <DeveloperLogo className="mt-2.5 h-4 w-auto opacity-90" />
                   <a
                     href={`tel:${CONTACT.phone}`}
                     className="mt-4 inline-flex items-center gap-2.5 text-base font-medium tracking-[0.12em] text-[#C9A46A] hover:text-white transition-colors"
