@@ -49,7 +49,7 @@ const PROJECT_HIGHLIGHTS = [
   {
     index: '04',
     title: 'Ready to Move',
-    caption: `Immediate possession · RERA ${SITE.rera} · Science City Road.`,
+    caption: 'Immediate possession · Science City Road.',
     href: ROUTES.enquire,
     cta: 'Book Site Visit',
     icon: (

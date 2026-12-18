@@ -48,9 +48,6 @@ export default function BrochureSection() {
                   {SITE.name} Dossier
                 </p>
               </div>
-              <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-white/65">
-                RERA {SITE.rera}
-              </span>
             </div>
           </div>
 

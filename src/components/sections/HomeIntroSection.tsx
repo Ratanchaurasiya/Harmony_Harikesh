@@ -49,12 +49,8 @@ export default function HomeIntroSection() {
             </span>
             <span>Science City Road, Ahmedabad · 31-Storey Sky Living</span>
           </p>
-          <div className="inline-flex items-center gap-3 text-[#C9A46A]/90">
+          <div className="inline-flex items-center text-[#C9A46A]/90">
             <DeveloperLogo className="h-3.5 sm:h-4 w-auto opacity-90" />
-            <span aria-hidden="true" className="text-white/30">
-              ·
-            </span>
-            <span>RERA {SITE.rera}</span>
           </div>
         </div>
 

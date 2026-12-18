@@ -219,7 +219,7 @@ export default function UnifiedContactForm({
         </div>
 
         <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-white/45">
-          {SITE.name} · RERA {SITE.rera}
+          {SITE.name}
         </p>
       </div>
     );
@@ -489,7 +489,7 @@ export default function UnifiedContactForm({
       </button>
 
       <p className="mt-3 text-[11px] text-white/45 text-center">
-        Shared exclusively with the {SITE.name} private sales desk · RERA {SITE.rera}
+        Shared exclusively with the {SITE.name} private sales desk
       </p>
     </form>
   );

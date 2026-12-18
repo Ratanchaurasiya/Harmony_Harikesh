@@ -138,7 +138,7 @@ export default function EnquirySection({
 
             <div className="relative z-10 pt-6 border-t border-white/10 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-white/60">
               <span>{SITE.status}</span>
-              <span className="text-[#C9A46A]">RERA: {SITE.rera}</span>
+              <span className="text-[#C9A46A]">{SITE.type}</span>
             </div>
           </aside>
 

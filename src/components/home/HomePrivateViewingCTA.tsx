@@ -30,7 +30,7 @@ export default function HomePrivateViewingCTA() {
           className="max-w-4xl mx-auto text-center rounded-[var(--radius-lg)] border border-[#C9A46A]/30 bg-[#101820]/65 backdrop-blur-md px-6 py-14 sm:px-14 sm:py-20 shadow-[0_30px_90px_-30px_rgba(0,0,0,0.85)]"
         >
           <span className="eyebrow eyebrow-light justify-center mb-5">
-            Private Sales Desk · {SITE.status} · RERA {SITE.rera}
+            Private Sales Desk · {SITE.status}
           </span>
 
           <h2

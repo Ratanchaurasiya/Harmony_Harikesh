@@ -229,11 +229,8 @@ export default function Header() {
               <PhoneIcon />
               Call {CONTACT.phoneDisplay}
             </a>
-            <div className="mt-3 flex flex-col items-center gap-2">
+            <div className="mt-3 flex justify-center">
               <DeveloperLogo className="h-3.5 w-auto opacity-80" />
-              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/50 text-center">
-                RERA: {SITE.rera}
-              </p>
             </div>
           </div>
         </nav>

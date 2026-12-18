@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/common/PageHero';
 import EnquirySection from '@/components/EnquirySection';
-import { CONTACT, MEDIA, ROUTES, SITE } from '@/lib/constants';
+import { CONTACT, MEDIA, ROUTES } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Enquire — Book a Private Viewing',
@@ -27,7 +27,7 @@ export default async function EnquirePage({
   return (
     <>
       <PageHero
-        eyebrow={`Private Sales Desk · RERA ${SITE.rera}`}
+        eyebrow="Private Sales Desk"
         title="Begin Your"
         accentWord="Journey."
         description="Connect directly with our private sales desk for a curated walkthrough of the ready-to-move 4 BHK Sky Living residences, floor plan dossiers, and personalised guidance."

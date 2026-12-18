@@ -7,7 +7,6 @@ export const SITE = {
   type: '4 BHK Sky Living',
   features: ['2 Living Room Concept', '360° Panoramic Views'],
   status: 'Ready to Move',
-  rera: 'RAA09838',
 } as const;
 
 export const CONTACT = {
@@ -66,6 +65,7 @@ export const HIGHLIGHTS = [
 export const MEDIA = {
   logo: '/media/website-images/Logo.webp',
   developerLogo: '/media/website-images/advaitya-projects-logo.png',
+  ogImage: '/media/website-images/og-harmony-harikesh.jpg',
   heroBackgroundVideo:
     '/media/Video/UR%20x%20Harmony%20Harikesh%20-%2016x9%20-%20With%20Logo.mp4',
   brochurePdf: '/media/brochure/HARMONY%20HARIKESH%20(2).pdf',

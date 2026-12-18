@@ -27,6 +27,10 @@ const playfair = Playfair_Display({
 const TITLE = "Harmony Harikesh — Identity of Science City | 4 BHK Sky Living";
 const DESCRIPTION =
   "Gujarat's first iconic project by Advaitya Projects. Ready-to-move 4 BHK Sky Living in three 31-storey towers with a 2 Living Room Concept, suspended skywalk and 360° panoramic views at Science City Road, Ahmedabad.";
+const OG_TITLE = "Harmony Harikesh — Science City";
+const OG_DESCRIPTION = "Identity of Science City";
+const OG_ALT =
+  "Harmony Harikesh at Science City — three 31-storey towers linked by a suspended skywalk";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -50,23 +54,24 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: SITE.name,
-    title: TITLE,
-    description: DESCRIPTION,
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
     locale: "en_IN",
     images: [
       {
-        url: MEDIA.towers.front,
-        width: 1024,
-        height: 712,
-        alt: "The three 31-storey towers of Harmony Harikesh linked by a suspended skywalk",
+        url: MEDIA.ogImage,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: OG_ALT,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [MEDIA.towers.front],
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: [MEDIA.ogImage],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: true, email: true, address: true },
