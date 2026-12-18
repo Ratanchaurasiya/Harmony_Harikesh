@@ -184,13 +184,21 @@ export default function Footer() {
           <p>
             &copy; {year} {SITE.name}. All rights reserved.
           </p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="link-underline text-white/75 hover:text-[#C9A46A] uppercase tracking-[0.18em] cursor-pointer"
-          >
-            Back to top ↑
-          </button>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href={ROUTES.privacyPolicy} className="link-underline text-white/75 hover:text-[#C9A46A]">
+              Privacy Policy
+            </Link>
+            <Link href={ROUTES.termsAndConditions} className="link-underline text-white/75 hover:text-[#C9A46A]">
+              Terms &amp; Conditions
+            </Link>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="link-underline text-white/75 hover:text-[#C9A46A] uppercase tracking-[0.18em] cursor-pointer"
+            >
+              Back to top ↑
+            </button>
+          </div>
         </div>
       </div>
     </footer>

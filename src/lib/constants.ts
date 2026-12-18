@@ -49,6 +49,8 @@ export const ROUTES = {
   campaigns: '/campaigns',
   gallery: '/gallery',
   enquire: '/enquire',
+  privacyPolicy: '/privacy-policy',
+  termsAndConditions: '/terms-and-conditions',
 } as const;
 
 /** Verified project facts, reused across sections. */

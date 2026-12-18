@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { CONTACT, MEDIA, SITE } from '@/lib/constants';
+import Link from 'next/link';
+import { CONTACT, MEDIA, ROUTES, SITE } from '@/lib/constants';
 import { trackGtmEvent } from '@/lib/gtm';
 import {
   ACTION_CONFIG,
@@ -464,11 +465,44 @@ export default function UnifiedContactForm({
         </div>
       </div>
 
+      {/* LinkedIn-style Legal Consent Notice */}
+      <p className="mt-5 text-[11px] text-white/60 text-center leading-relaxed">
+        By clicking <span className="text-white/85">{config.submitLabel}</span>, you agree to the{' '}
+        {SITE.name}{' '}
+        <Link
+          href={ROUTES.termsAndConditions}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#C9A46A] hover:text-white underline underline-offset-2 transition-colors"
+        >
+          Terms &amp; Conditions
+        </Link>
+        ,{' '}
+        <Link
+          href={ROUTES.privacyPolicy}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#C9A46A] hover:text-white underline underline-offset-2 transition-colors"
+        >
+          Privacy Policy
+        </Link>
+        , and{' '}
+        <Link
+          href={`${ROUTES.privacyPolicy}#information-we-collect`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#C9A46A] hover:text-white underline underline-offset-2 transition-colors"
+        >
+          Cookie Policy
+        </Link>
+        .
+      </p>
+
       {/* Primary Submit CTA */}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn btn-primary w-full mt-6 !py-4"
+        className="btn btn-primary w-full mt-3.5 !py-4"
       >
         {isSubmitting ? (
           <>
