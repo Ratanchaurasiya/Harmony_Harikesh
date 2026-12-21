@@ -18,15 +18,22 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'self'",
 ].join('; ');
 
+// Static export: `npm run build` writes a fully static site to the `out/` folder.
+// Note: custom headers (CSP etc.) are not applied in static export; configure them on your web host.
+const isStaticExport = !isDev;
+
 const nextConfig: NextConfig = {
+  ...(isStaticExport ? { output: "export" as const, trailingSlash: true } : {}),
   poweredByHeader: false,
   compress: true,
   images: {
-    // Serve AVIF where supported (smaller than WebP), falling back to WebP.
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Image Optimization API is unavailable in static export.
+    unoptimized: true,
   },
-  async headers() {
+  ...(isStaticExport ? {} : { headers }),
+};
+
+async function headers() {
     return [
       {
         // Brand and campaign media change rarely; let browsers and CDNs cache them.
@@ -45,7 +52,6 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
-};
+}
 
 export default nextConfig;
