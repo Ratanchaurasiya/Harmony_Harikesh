@@ -70,8 +70,7 @@ export const MEDIA = {
   developerLogo: '/media/website-images/advaitya-projects-logo.png',
   reraQr: '/media/website-images/gujarat-rera-qr.png',
   ogImage: '/media/website-images/og-harmony-harikesh.jpg',
-  heroBackgroundVideo:
-    '/media/Video/UR%20x%20Harmony%20Harikesh%20-%2016x9%20-%20With%20Logo.mp4',
+  heroBackgroundVideo: '/media/Video/hls/index.m3u8',
   brochurePdf: '/media/brochure/HARMONY%20HARIKESH%20(2).pdf',
   brochureFilename: 'HARMONY HARIKESH (2).pdf',
 
