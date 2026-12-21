@@ -176,6 +176,27 @@ export default function Footer() {
                 </button>
               </li>
             </ul>
+
+            {/* Gujarat RERA Registration QR */}
+            <div className="mt-8 pt-6 border-t border-white/10 flex items-center gap-4">
+              <div className="p-1.5 rounded-lg bg-white shrink-0 shadow-sm">
+                <Image
+                  src={MEDIA.reraQr}
+                  alt="Gujarat RERA Registration QR Code for Harmony Harikesh"
+                  width={76}
+                  height={76}
+                  className="w-[72px] h-[72px] object-contain"
+                />
+              </div>
+              <div className="text-xs leading-relaxed">
+                <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#C9A46A] mb-1">
+                  Gujarat RERA
+                </p>
+                <p className="text-white/75">
+                  Scan QR code to verify official Gujarat RERA project registration.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

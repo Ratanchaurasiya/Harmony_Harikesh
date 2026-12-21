@@ -78,30 +78,60 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#FAF7F2",
   colorScheme: "light",
 };
 
-/** Structured data so search engines understand the project and its sales desk. */
+/** Structured data so search engines understand the project, developer organization, and website. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ApartmentComplex",
-  name: SITE.name,
-  description: DESCRIPTION,
-  url: SITE_URL,
-  image: `${SITE_URL}${MEDIA.towers.front}`,
-  logo: `${SITE_URL}${MEDIA.logo}`,
-  telephone: CONTACT.phone,
-  email: CONTACT.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Science City Road",
-    addressLocality: "Ahmedabad",
-    addressRegion: "Gujarat",
-    addressCountry: "IN",
-  },
-  numberOfBedrooms: 4,
-  brand: { "@type": "Organization", name: SITE.developer },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE.developer,
+      url: SITE_URL,
+      logo: `${SITE_URL}${MEDIA.developerLogo}`,
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: CONTACT.phone,
+        email: CONTACT.email,
+        contactType: "sales",
+        areaServed: "IN",
+        availableLanguage: ["English", "Gujarati", "Hindi"],
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE.name,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "ApartmentComplex",
+      "@id": `${SITE_URL}/#apartment-complex`,
+      name: SITE.name,
+      description: DESCRIPTION,
+      url: SITE_URL,
+      image: `${SITE_URL}${MEDIA.towers.front}`,
+      logo: `${SITE_URL}${MEDIA.logo}`,
+      telephone: CONTACT.phone,
+      email: CONTACT.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Science City Road",
+        addressLocality: "Ahmedabad",
+        addressRegion: "Gujarat",
+        addressCountry: "IN",
+      },
+      numberOfBedrooms: 4,
+      brand: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

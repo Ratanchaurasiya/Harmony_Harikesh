@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalDocumentLayout, { type LegalSection } from '@/components/legal/LegalDocumentLayout';
+import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import { CONTACT, MEDIA, ROUTES, SITE, SITE_URL } from '@/lib/constants';
 
 const LAST_UPDATED = 'December 18, 2026';
@@ -18,6 +19,13 @@ export const metadata: Metadata = {
     images: [
       { url: MEDIA.ogImage, width: 1200, height: 630, alt: 'Harmony Harikesh — Terms & Conditions' },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms & Conditions | Harmony Harikesh',
+    description:
+      'Terms & Conditions for accessing and using the Harmony Harikesh website by Advaitya Projects.',
+    images: [MEDIA.ogImage],
   },
 };
 
@@ -224,8 +232,9 @@ const SECTIONS: LegalSection[] = [
 
 export default function TermsAndConditionsPage() {
   return (
-    <LegalDocumentLayout
-      eyebrow="Legal & Website Governance"
+    <>
+      <LegalDocumentLayout
+        eyebrow="Legal & Website Governance"
       title="Terms &"
       accentWord="Conditions."
       description={`Terms and conditions governing access to and use of the ${SITE.name} website by ${SITE.developer}.`}
@@ -243,5 +252,7 @@ export default function TermsAndConditionsPage() {
       companionLabel="Privacy Policy"
       companionHref={ROUTES.privacyPolicy}
     />
+      <BreadcrumbJsonLd name="Terms & Conditions" path={ROUTES.termsAndConditions} />
+    </>
   );
 }

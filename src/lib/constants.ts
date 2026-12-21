@@ -49,6 +49,7 @@ export const ROUTES = {
   campaigns: '/campaigns',
   gallery: '/gallery',
   enquire: '/enquire',
+  siteMap: '/site-map',
   privacyPolicy: '/privacy-policy',
   termsAndConditions: '/terms-and-conditions',
 } as const;
@@ -67,6 +68,7 @@ export const HIGHLIGHTS = [
 export const MEDIA = {
   logo: '/media/website-images/Logo.webp',
   developerLogo: '/media/website-images/advaitya-projects-logo.png',
+  reraQr: '/media/website-images/gujarat-rera-qr.png',
   ogImage: '/media/website-images/og-harmony-harikesh.jpg',
   heroBackgroundVideo:
     '/media/Video/UR%20x%20Harmony%20Harikesh%20-%2016x9%20-%20With%20Logo.mp4',

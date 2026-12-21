@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/common/PageHero';
+import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import S10_Location from '@/components/sections/S10_Location';
 import LocationExplorer from '@/components/location/LocationExplorer';
 import EnquirySection from '@/components/EnquirySection';
@@ -17,6 +18,13 @@ export const metadata: Metadata = {
       'Located on Science City Road in northwest Ahmedabad with S.G. Highway and S.P. Ring Road connectivity.',
     url: ROUTES.location,
     images: [{ url: MEDIA.towers.skyline, alt: 'Harmony Harikesh skyline on Science City Road, Ahmedabad' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Location — Science City Road, Ahmedabad | Harmony Harikesh',
+    description:
+      'Located on Science City Road in northwest Ahmedabad with S.G. Highway and S.P. Ring Road connectivity.',
+    images: [MEDIA.towers.skyline],
   },
 };
 
@@ -102,6 +110,7 @@ export default function LocationPage() {
 
         <EnquirySection action="site_visit" source="Location Page Form" />
       </div>
+      <BreadcrumbJsonLd name="Location" path={ROUTES.location} />
     </>
   );
 }

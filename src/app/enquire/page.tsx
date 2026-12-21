@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/common/PageHero';
+import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import EnquirySection from '@/components/EnquirySection';
 import { CONTACT, MEDIA, ROUTES } from '@/lib/constants';
 
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
       'Schedule a private viewing of Harmony Harikesh 4 BHK Sky Living residences on Science City Road, Ahmedabad.',
     url: ROUTES.enquire,
     images: [{ url: MEDIA.architecture.entrance, alt: 'Harmony Harikesh double-height entrance foyer' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Private Sales Desk & Enquiry | Harmony Harikesh',
+    description:
+      'Schedule a private viewing of Harmony Harikesh 4 BHK Sky Living residences on Science City Road, Ahmedabad.',
+    images: [MEDIA.architecture.entrance],
   },
 };
 
@@ -38,6 +46,7 @@ export default async function EnquirePage({
       />
 
       <EnquirySection initialInquiryType={params.inquiry} />
+      <BreadcrumbJsonLd name="Enquire" path={ROUTES.enquire} />
     </>
   );
 }

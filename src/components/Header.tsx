@@ -107,7 +107,7 @@ export default function Header() {
           <DeveloperLogo
             decorative
             preload
-            className="hidden sm:block h-3.5 md:h-4 w-auto opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+            className="hidden sm:block h-[1.05rem] md:h-[1.2rem] w-auto opacity-90 transition-opacity duration-300 group-hover:opacity-100"
           />
         </Link>
 
@@ -230,7 +230,7 @@ export default function Header() {
               Call {CONTACT.phoneDisplay}
             </a>
             <div className="mt-3 flex justify-center">
-              <DeveloperLogo className="h-3.5 w-auto opacity-80" />
+              <DeveloperLogo className="h-[1.05rem] w-auto opacity-80" />
             </div>
           </div>
         </nav>

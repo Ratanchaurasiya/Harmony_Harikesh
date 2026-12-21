@@ -476,8 +476,8 @@ export default function UnifiedContactForm({
           className="text-[#C9A46A] hover:text-white underline underline-offset-2 transition-colors"
         >
           Terms &amp; Conditions
-        </Link>
-        ,{' '}
+        </Link>{' '}
+        and{' '}
         <Link
           href={ROUTES.privacyPolicy}
           target="_blank"
@@ -485,15 +485,6 @@ export default function UnifiedContactForm({
           className="text-[#C9A46A] hover:text-white underline underline-offset-2 transition-colors"
         >
           Privacy Policy
-        </Link>
-        , and{' '}
-        <Link
-          href={`${ROUTES.privacyPolicy}#information-we-collect`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#C9A46A] hover:text-white underline underline-offset-2 transition-colors"
-        >
-          Cookie Policy
         </Link>
         .
       </p>

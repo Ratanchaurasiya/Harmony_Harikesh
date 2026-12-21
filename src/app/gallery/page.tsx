@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/common/PageHero';
+import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import S14_Gallery from '@/components/sections/S14_Gallery';
 import { MEDIA, ROUTES } from '@/lib/constants';
 
@@ -15,6 +16,13 @@ export const metadata: Metadata = {
       'Architectural photography, interior suites, and podium amenities of Harmony Harikesh.',
     url: ROUTES.gallery,
     images: [{ url: MEDIA.architecture.skyDeck, alt: 'Aerial sky deck view at Harmony Harikesh' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Visual Gallery | Harmony Harikesh',
+    description:
+      'Architectural photography, interior suites, and podium amenities of Harmony Harikesh.',
+    images: [MEDIA.architecture.skyDeck],
   },
 };
 
@@ -60,6 +68,7 @@ export default function GalleryPage() {
           </div>
         </div>
       </section>
+      <BreadcrumbJsonLd name="Gallery" path={ROUTES.gallery} />
     </>
   );
 }

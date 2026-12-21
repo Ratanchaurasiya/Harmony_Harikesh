@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import PageHero from '@/components/common/PageHero';
+import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import ResidenceConfigurations from '@/components/residences/ResidenceConfigurations';
 import S09_MoveSettlePointReveal from '@/components/sections/S09_MoveSettlePointReveal';
 import BrochureSection from '@/components/brochure/BrochureSection';
@@ -19,6 +20,13 @@ export const metadata: Metadata = {
       'Ready-to-move 4 BHK Sky Living residences with 2 Living Room Concept and 360° panoramic views at Science City Road, Ahmedabad.',
     url: ROUTES.residences,
     images: [{ url: MEDIA.campaigns.dhruvik.stills[1], alt: '4 BHK Sky Living room at Harmony Harikesh' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '4 BHK Sky Living Residences | Harmony Harikesh',
+    description:
+      'Ready-to-move 4 BHK Sky Living residences with 2 Living Room Concept and 360° panoramic views at Science City Road, Ahmedabad.',
+    images: [MEDIA.campaigns.dhruvik.stills[1]],
   },
 };
 
@@ -195,6 +203,7 @@ export default function ResidencesPage() {
 
       {/* Gated Official Project Brochure Section */}
       <BrochureSection />
+      <BreadcrumbJsonLd name="Residences" path={ROUTES.residences} />
     </>
   );
 }

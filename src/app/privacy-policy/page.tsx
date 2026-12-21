@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import LegalDocumentLayout, { type LegalSection } from '@/components/legal/LegalDocumentLayout';
+import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import { MEDIA, ROUTES, SITE, SITE_URL } from '@/lib/constants';
 
 const LAST_UPDATED = 'December 18, 2026';
@@ -15,6 +16,13 @@ export const metadata: Metadata = {
       'Learn how Harmony Harikesh by Advaitya Projects collects, uses, stores, and safeguards your personal information.',
     url: ROUTES.privacyPolicy,
     images: [{ url: MEDIA.ogImage, width: 1200, height: 630, alt: 'Harmony Harikesh — Privacy Policy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Harmony Harikesh',
+    description:
+      'Learn how Harmony Harikesh by Advaitya Projects collects, uses, stores, and safeguards your personal information.',
+    images: [MEDIA.ogImage],
   },
 };
 
@@ -50,18 +58,6 @@ const SECTIONS: LegalSection[] = [
           <li>Date and Time of Visits</li>
           <li>Website Usage and Interaction Data.</li>
         </ul>
-
-        <h3 className="text-base font-medium text-[#17191B] pt-2">
-          C. Cookies and Tracking Technologies
-        </h3>
-        <p>
-          Our website may use cookies and similar technologies to improve website functionality,
-          understand visitor behaviors and enhance user experience.
-        </p>
-        <p>
-          You can manage or disable cookies through your browser settings. Some website features
-          may not function properly if cookies are disabled.
-        </p>
       </>
     ),
   },
@@ -265,8 +261,9 @@ const SECTIONS: LegalSection[] = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalDocumentLayout
-      eyebrow="Legal & Data Governance"
+    <>
+      <LegalDocumentLayout
+        eyebrow="Legal & Data Governance"
       title="Privacy"
       accentWord="Policy."
       description={`How ${SITE.name} (${SITE.developer}) collects, uses, stores, and safeguards personal information shared through our website and private sales desk.`}
@@ -290,5 +287,7 @@ export default function PrivacyPolicyPage() {
       companionLabel="Terms & Conditions"
       companionHref={ROUTES.termsAndConditions}
     />
+      <BreadcrumbJsonLd name="Privacy Policy" path={ROUTES.privacyPolicy} />
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/common/PageHero';
+import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import InfluencerShowcaseSection from '@/components/campaigns/InfluencerShowcaseSection';
 import { MEDIA, ROUTES } from '@/lib/constants';
 
@@ -19,6 +20,13 @@ export const metadata: Metadata = {
         alt: 'Harmony Harikesh evening clubhouse and towers illuminated at twilight',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Official Brand Campaigns | Harmony Harikesh',
+    description:
+      'Official creator campaigns and stories featuring RJ Kunal, Nidhi, and Dhruvik Parekh.',
+    images: [MEDIA.architecture.clubhouse],
   },
 };
 
@@ -71,6 +79,7 @@ export default function CampaignsPage() {
 
       {/* Single Authoritative, Checksum-Deduplicated Influencer Campaign Showcase */}
       <InfluencerShowcaseSection />
+      <BreadcrumbJsonLd name="Campaigns" path={ROUTES.campaigns} />
     </>
   );
 }

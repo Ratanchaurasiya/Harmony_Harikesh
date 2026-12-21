@@ -70,6 +70,7 @@
   --color-night: var(--color-night);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
+  --font-mono: var(--font-inter);
   --ease-premium: var(--ease-out);
 }
 
@@ -92,6 +93,8 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
   line-height: 1.6;
   overflow-x: clip;
   user-select: none;
@@ -160,6 +163,8 @@ video {
 
 .heading-editorial {
   font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -168,6 +173,8 @@ video {
 
 .heading-display {
   font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
   font-weight: 400;
   font-size: clamp(2.5rem, 5vw, 5rem);
   letter-spacing: -0.03em;
