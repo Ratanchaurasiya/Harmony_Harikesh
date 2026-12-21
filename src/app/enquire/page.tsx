@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/common/PageHero';
 import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
-import EnquirySection from '@/components/EnquirySection';
+import EnquirySectionFromQuery from '@/components/EnquirySectionFromQuery';
 import { CONTACT, MEDIA, ROUTES } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -25,13 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function EnquirePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ inquiry?: string }>;
-}) {
-  const params = await searchParams;
-
+export default function EnquirePage() {
   return (
     <>
       <PageHero
@@ -45,7 +39,7 @@ export default async function EnquirePage({
         metaRight={`Call ${CONTACT.phoneDisplay}`}
       />
 
-      <EnquirySection initialInquiryType={params.inquiry} />
+      <EnquirySectionFromQuery />
       <BreadcrumbJsonLd name="Enquire" path={ROUTES.enquire} />
     </>
   );
