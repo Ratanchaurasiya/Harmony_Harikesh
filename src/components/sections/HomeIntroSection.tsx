@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from '@/components/common/AppLink';
 import ContactTriggerButton from '@/components/contact/ContactTriggerButton';
-import DeveloperLogo from '@/components/common/DeveloperLogo';
 import { CONTACT, MEDIA, ROUTES, SITE } from '@/lib/constants';
 
 const KEY_STATS = [
@@ -49,9 +48,6 @@ export default function HomeIntroSection() {
             </span>
             <span>Science City Road, Ahmedabad · 31-Storey Sky Living</span>
           </p>
-          <div className="inline-flex items-center text-[#C9A46A]/90">
-            <DeveloperLogo className="h-3.5 sm:h-4 w-auto opacity-90" />
-          </div>
         </div>
 
         {/* 12-Column Asymmetric Architectural Showcase */}
