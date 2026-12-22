@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect } from 'react';
-import Image from 'next/image';
+import Hls from 'hls.js';
 
 interface HeroBackgroundVideoProps {
   videoRef: React.RefObject<HTMLVideoElement | null>;
   src: string;
-  posterSrc: string;
-  posterAlt: string;
-  isVideoReady: boolean;
+  posterSrc?: string;
+  posterAlt?: string;
+  isVideoReady?: boolean;
   hasError: boolean;
   onCanPlay: () => void;
   onPlaying: () => void;
@@ -20,18 +20,14 @@ interface HeroBackgroundVideoProps {
 }
 
 /**
- * Full-bleed 16:9 hero background video with zero layout shift.
+ * Full-bleed 16:9 hero background video with zero image flash or layout shift.
+ * - Renders the <video> directly at full opacity (no static poster image overlay).
  * - Supports HLS (.m3u8) via native Safari playback or hls.js on Chrome/Firefox/Edge.
- * - Displays an optimized high-priority fallback poster immediately while the video buffers.
- * - Crossfades smoothly into the video once ready, preserving aspect ratio via `object-cover`.
  * - Preserves `.hero-bg-container` for subtle GSAP ScrollTrigger parallax choreography.
  */
 export default function HeroBackgroundVideo({
   videoRef,
   src,
-  posterSrc,
-  posterAlt,
-  isVideoReady,
   hasError,
   onCanPlay,
   onPlaying,
@@ -46,73 +42,58 @@ export default function HeroBackgroundVideo({
     const video = videoRef.current;
     if (!video || !isHls) return;
 
+    video.defaultMuted = true;
+    video.muted = true;
+
     // Native HLS support (Safari / iOS)
     if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = src;
+      video.play().catch(() => {});
       return;
     }
 
-    let hlsInstance: import('hls.js').default | null = null;
-    let cancelled = false;
+    if (!Hls.isSupported()) {
+      onError();
+      return;
+    }
 
-    import('hls.js')
-      .then(({ default: Hls }) => {
-        if (cancelled || !videoRef.current) return;
-        if (!Hls.isSupported()) {
-          onError();
-          return;
-        }
+    const hls = new Hls({
+      enableWorker: true,
+      startLevel: -1,
+      lowLatencyMode: false,
+      maxBufferLength: 30,
+    });
 
-        const hls = new Hls({
-          enableWorker: true,
-          startLevel: -1,
-        });
-        hlsInstance = hls;
-        hls.on(Hls.Events.ERROR, (_event, data) => {
-          if (data.fatal) {
-            onError();
-          }
-        });
-        hls.loadSource(src);
-        hls.attachMedia(videoRef.current);
-      })
-      .catch(() => {
-        if (!cancelled) onError();
-      });
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+
+    hls.on(Hls.Events.ERROR, (_event, data) => {
+      if (data.fatal) {
+        onError();
+      }
+    });
+
+    hls.loadSource(src);
+    hls.attachMedia(video);
 
     return () => {
-      cancelled = true;
-      if (hlsInstance) {
-        hlsInstance.destroy();
-        hlsInstance = null;
-      }
+      hls.destroy();
     };
   }, [src, isHls, videoRef, onError]);
 
   return (
     <div className="hero-bg-container absolute inset-0 w-full h-full bg-[#101820] will-change-transform">
-      {/* High-priority poster & fallback background — prevents layout shift while video streams */}
-      <Image
-        src={posterSrc}
-        alt={posterAlt}
-        fill
-        className="object-cover object-center"
-        sizes="100vw"
-        preload
-        fetchPriority="high"
-      />
-
-      {/* Full-bleed 16:9 background video */}
       {!hasError && (
         <video
           ref={videoRef}
           src={isHls ? undefined : src}
-          poster={posterSrc}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           disablePictureInPicture
           controlsList="nodownload noplaybackrate"
           aria-label={label}
@@ -121,9 +102,7 @@ export default function HeroBackgroundVideo({
           onPlaying={onPlaying}
           onPause={onPause}
           onError={onError}
-          className={`video-cinematic object-cover object-center transition-opacity duration-1000 ease-[var(--ease-out)] ${
-            isVideoReady ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="video-cinematic object-cover object-center"
         />
       )}
 
