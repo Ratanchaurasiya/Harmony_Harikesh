@@ -13,7 +13,7 @@ export const CONTACT = {
   phone: '+919998906506',
   phoneDisplay: '99 98 906 506',
   whatsapp: '+919998906506',
-  email: 'info@harmonyharikesh.com',
+  email: 'harmonyharikeshofficial@gmail.com',
   address: 'Science City Road, Ahmedabad, Gujarat, India',
 } as const;
 
