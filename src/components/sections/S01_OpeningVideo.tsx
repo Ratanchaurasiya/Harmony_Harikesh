@@ -40,7 +40,7 @@ export default function S01_Hero() {
       aria-label="Harmony Harikesh cinematic brand film"
       className="relative w-full bg-[#101820] pt-[var(--header-h)] lg:pt-0"
     >
-      <div className="relative w-full aspect-video lg:aspect-auto lg:h-svh lg:min-h-[600px] overflow-hidden bg-[#101820]">
+      <div className="relative w-full h-[62svh] min-h-[420px] sm:h-[74svh] lg:h-svh lg:min-h-[600px] overflow-hidden bg-[#101820]">
         {/* Clean full-bleed 16:9 background video — no text or promotional overlays */}
         <HeroBackgroundVideo
           videoRef={videoRef}
