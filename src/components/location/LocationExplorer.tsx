@@ -231,6 +231,7 @@ export default function LocationExplorer() {
               className="w-full h-[380px] sm:h-[460px] lg:h-[520px] border-0 block"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               allowFullScreen
             />
           </div>

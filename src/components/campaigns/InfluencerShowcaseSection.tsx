@@ -2,7 +2,7 @@
 
 import { useRef, useState, type RefObject } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import { useContactModal } from '@/components/contact/ContactModalProvider';
 import { MEDIA, ROUTES, SITE } from '@/lib/constants';
 

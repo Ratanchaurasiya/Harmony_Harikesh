@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import { CONTACT, ROUTES, SITE } from '@/lib/constants';
 
 export const metadata: Metadata = {

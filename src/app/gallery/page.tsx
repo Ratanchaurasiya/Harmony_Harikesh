@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import PageHero from '@/components/common/PageHero';
 import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import S14_Gallery from '@/components/sections/S14_Gallery';

@@ -1,14 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import { usePathname } from 'next/navigation';
 import { useContactModal } from '@/components/contact/ContactModalProvider';
 import DeveloperLogo from '@/components/common/DeveloperLogo';
 import { CONTACT, MAPS_URL, MEDIA, NAV_ITEMS, ROUTES, SITE } from '@/lib/constants';
 
 export default function Footer() {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = rawPathname === '/' ? '/' : rawPathname.replace(/\/+$/, '');
   const { openContactModal } = useContactModal();
   const year = new Date().getFullYear();
   const isHome = pathname === ROUTES.home;

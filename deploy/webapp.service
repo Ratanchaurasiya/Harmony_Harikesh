@@ -1,0 +1,38 @@
+[Unit]
+Description=Harmony Harikesh Unified Web App & Lead API (Web App 2 of 9)
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Dedicated isolated system user per Web App (do NOT share www-data across apps/Nginx):
+#   sudo useradd --system --no-create-home --shell /usr/sbin/nologin harmony-harikesh
+User=harmony-harikesh
+Group=harmony-harikesh
+WorkingDirectory=/var/www/harmony-harikesh
+Environment=NODE_ENV=production
+# Store secrets OUTSIDE the web root with `chown root:harmony-harikesh /etc/harmony-harikesh/env && chmod 0640 /etc/harmony-harikesh/env`
+EnvironmentFile=/etc/harmony-harikesh/env
+ExecStart=/usr/bin/node /var/www/harmony-harikesh/server.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/www/harmony-harikesh
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=512M
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

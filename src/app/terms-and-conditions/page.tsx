@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import LegalDocumentLayout, { type LegalSection } from '@/components/legal/LegalDocumentLayout';
 import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import { CONTACT, MEDIA, ROUTES, SITE, SITE_URL } from '@/lib/constants';
