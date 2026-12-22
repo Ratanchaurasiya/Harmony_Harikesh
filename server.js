@@ -53,6 +53,8 @@ const MIME_TYPES = {
   '.pdf': 'application/pdf',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.m3u8': 'application/vnd.apple.mpegurl; charset=utf-8',
+  '.ts': 'video/mp2t',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
@@ -233,7 +235,9 @@ function isBlockedStaticPath(decodedPathname) {
 
   const lastSeg = segments[segments.length - 1].toLowerCase();
   const ext = path.extname(lastSeg);
-  if (ext && BLOCKED_EXTENSIONS.has(ext)) return true;
+  // Allow HLS MPEG-TS video segments (.ts) strictly under /media/, while blocking TypeScript (.ts) everywhere else
+  const isMediaHlsSegment = ext === '.ts' && segments[0].toLowerCase() === 'media';
+  if (ext && BLOCKED_EXTENSIONS.has(ext) && !isMediaHlsSegment) return true;
 
   return false;
 }

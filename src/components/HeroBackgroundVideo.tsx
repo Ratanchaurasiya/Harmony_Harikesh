@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import Image from 'next/image';
 
 interface HeroBackgroundVideoProps {
@@ -20,6 +21,7 @@ interface HeroBackgroundVideoProps {
 
 /**
  * Full-bleed 16:9 hero background video with zero layout shift.
+ * - Supports HLS (.m3u8) via native Safari playback or hls.js on Chrome/Firefox/Edge.
  * - Displays an optimized high-priority fallback poster immediately while the video buffers.
  * - Crossfades smoothly into the video once ready, preserving aspect ratio via `object-cover`.
  * - Preserves `.hero-bg-container` for subtle GSAP ScrollTrigger parallax choreography.
@@ -38,6 +40,55 @@ export default function HeroBackgroundVideo({
   clean = true,
   label = 'Harmony Harikesh architectural brand film background',
 }: HeroBackgroundVideoProps) {
+  const isHls = src.endsWith('.m3u8');
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !isHls) return;
+
+    // Native HLS support (Safari / iOS)
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = src;
+      return;
+    }
+
+    let hlsInstance: import('hls.js').default | null = null;
+    let cancelled = false;
+
+    import('hls.js')
+      .then(({ default: Hls }) => {
+        if (cancelled || !videoRef.current) return;
+        if (!Hls.isSupported()) {
+          onError();
+          return;
+        }
+
+        const hls = new Hls({
+          enableWorker: true,
+          startLevel: -1,
+        });
+        hlsInstance = hls;
+        hls.on(Hls.Events.ERROR, (_event, data) => {
+          if (data.fatal) {
+            onError();
+          }
+        });
+        hls.loadSource(src);
+        hls.attachMedia(videoRef.current);
+      })
+      .catch(() => {
+        if (!cancelled) onError();
+      });
+
+    return () => {
+      cancelled = true;
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+    };
+  }, [src, isHls, videoRef, onError]);
+
   return (
     <div className="hero-bg-container absolute inset-0 w-full h-full bg-[#101820] will-change-transform">
       {/* High-priority poster & fallback background — prevents layout shift while video streams */}
@@ -55,7 +106,7 @@ export default function HeroBackgroundVideo({
       {!hasError && (
         <video
           ref={videoRef}
-          src={src}
+          src={isHls ? undefined : src}
           poster={posterSrc}
           autoPlay
           muted
