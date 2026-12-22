@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import Link from 'next/link';
-import { CONTACT, MEDIA, ROUTES, SITE } from '@/lib/constants';
+import Link from '@/components/common/AppLink';
+import { CONTACT, ROUTES, SITE } from '@/lib/constants';
 import { trackGtmEvent } from '@/lib/gtm';
 import {
   ACTION_CONFIG,
@@ -10,6 +10,7 @@ import {
   INQUIRY_TYPES,
   INTERESTED_IN_OPTIONS,
   VISIT_TIME_OPTIONS,
+  buildBrochureUrl,
   buildWhatsAppHref,
   createInitialFormValues,
   submitContactLead,
@@ -56,6 +57,7 @@ export default function UnifiedContactForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedValues, setSubmittedValues] = useState<ContactFormValues | null>(null);
+  const [brochureToken, setBrochureToken] = useState<string | undefined>(undefined);
 
   const formRef = useRef<HTMLFormElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -116,6 +118,7 @@ export default function UnifiedContactForm({
     });
 
     setSubmittedValues(snapshot);
+    setBrochureToken(result.brochureToken);
     setValues(createInitialFormValues(action, initialInquiryType));
     setErrors({});
     setExpanded(false);
@@ -123,9 +126,9 @@ export default function UnifiedContactForm({
 
     // Execute the exact post-submission continuation remembered from the user's trigger
     if (action === 'brochure_download') {
-      triggerBrochureDownload();
+      triggerBrochureDownload(result.brochureToken);
     } else if (action === 'brochure_view') {
-      triggerBrochureView();
+      triggerBrochureView(result.brochureToken);
     } else if (action === 'whatsapp') {
       window.open(buildWhatsAppHref(snapshot), '_blank', 'noopener,noreferrer');
     }
@@ -136,11 +139,13 @@ export default function UnifiedContactForm({
     setErrors({});
     setSubmitError(null);
     setSubmittedValues(null);
+    setBrochureToken(undefined);
     setExpanded(false);
   };
 
   if (submittedValues) {
     const whatsappHref = buildWhatsAppHref(submittedValues);
+    const brochureViewHref = buildBrochureUrl(brochureToken, false);
     return (
       <div className="py-6 text-center space-y-6" role="status" data-contact-success>
         <span className="w-16 h-16 mx-auto rounded-full bg-[#C9A46A]/15 border border-[#C9A46A]/45 text-[#C9A46A] flex items-center justify-center">
@@ -161,11 +166,15 @@ export default function UnifiedContactForm({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1">
           {action === 'brochure_download' && (
             <>
-              <button type="button" onClick={triggerBrochureDownload} className="btn btn-primary w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => triggerBrochureDownload(brochureToken)}
+                className="btn btn-primary w-full sm:w-auto"
+              >
                 Download PDF Again
               </button>
               <a
-                href={MEDIA.brochurePdf}
+                href={brochureViewHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-glass w-full sm:w-auto"
@@ -178,14 +187,18 @@ export default function UnifiedContactForm({
           {action === 'brochure_view' && (
             <>
               <a
-                href={MEDIA.brochurePdf}
+                href={brochureViewHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary w-full sm:w-auto"
               >
                 Open Brochure PDF ↗
               </a>
-              <button type="button" onClick={triggerBrochureDownload} className="btn btn-glass w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => triggerBrochureDownload(brochureToken)}
+                className="btn btn-glass w-full sm:w-auto"
+              >
                 Download PDF
               </button>
             </>

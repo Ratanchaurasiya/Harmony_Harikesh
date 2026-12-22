@@ -1,5 +1,6 @@
 import { MEDIA, WHATSAPP_URL } from '@/lib/constants';
-import { submitLead } from '@/services/leadApi';
+import { buildApiUrl } from '@/lib/config';
+import { submitLead, type LeadSubmissionResult } from '@/services/leadApi';
 
 export type ContactAction =
   | 'enquire'
@@ -191,9 +192,18 @@ export function validateContactForm(values: ContactFormValues): ContactFieldErro
   return errors;
 }
 
-export function triggerBrochureDownload() {
+export function buildBrochureUrl(brochureToken?: string, download = false): string {
+  if (brochureToken) {
+    const params = new URLSearchParams({ token: brochureToken });
+    if (download) params.set('download', '1');
+    return buildApiUrl(`/api/brochure?${params.toString()}`);
+  }
+  return MEDIA.brochurePdf;
+}
+
+export function triggerBrochureDownload(brochureToken?: string) {
   const link = document.createElement('a');
-  link.href = MEDIA.brochurePdf;
+  link.href = buildBrochureUrl(brochureToken, true);
   link.download = MEDIA.brochureFilename;
   link.rel = 'noopener noreferrer';
   document.body.appendChild(link);
@@ -201,8 +211,8 @@ export function triggerBrochureDownload() {
   document.body.removeChild(link);
 }
 
-export function triggerBrochureView() {
-  window.open(MEDIA.brochurePdf, '_blank', 'noopener,noreferrer');
+export function triggerBrochureView(brochureToken?: string) {
+  window.open(buildBrochureUrl(brochureToken, false), '_blank', 'noopener,noreferrer');
 }
 
 export function buildWhatsAppHref(values: ContactFormValues): string {
@@ -226,11 +236,11 @@ export async function submitContactLead({
   action: ContactAction;
   source?: string;
   hasExpandedOptional: boolean;
-}): Promise<{ ok: true } | { ok: false; error: string }> {
+}): Promise<LeadSubmissionResult> {
   const normalizedPhone = normalizeIndianMobile(values.mobile);
   const config = ACTION_CONFIG[action];
 
-  // Map form values cleanly to Server B's documented /api/leads JSON contract
+  // Map form values cleanly to same-origin /api/leads JSON contract
   const selectedInterest = values.interestedIn.trim();
   const configuration =
     selectedInterest && selectedInterest !== 'Ready to Move Possession'
@@ -241,6 +251,14 @@ export async function submitContactLead({
   const possessionStatus =
     selectedInterest === 'Ready to Move Possession' ? 'Ready to Move' : undefined;
 
+  const extraNotes = [
+    values.contactMethod ? `Preferred Contact: ${values.contactMethod}` : '',
+    values.visitTime ? `Preferred Time: ${values.visitTime}` : '',
+    values.message.trim(),
+  ]
+    .filter(Boolean)
+    .join(' | ');
+
   return submitLead({
     fullName: values.name.trim(),
     phone: normalizedPhone,
@@ -249,6 +267,7 @@ export async function submitContactLead({
     possessionStatus,
     inquiryType: values.inquiryType.trim() || config.defaultInquiryType,
     visitDate: values.visitDate.trim() || undefined,
+    notes: extraNotes || undefined,
     sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
   });
 }

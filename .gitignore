@@ -1,7 +1,5 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
+# Dependencies
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -10,48 +8,64 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js build output
-/.next/
-/out/
-
-# production
-/build
-/dist
-
-# misc & OS
-.DS_Store
+# Environment & Secrets (NEVER commit real credentials)
+.env
+.env.*
+*.env
+!.env.example
+.my.cnf
+projects.json
 *.pem
-Thumbs.db
-desktop.ini
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*secret*
+*credentials*
 
-# debug logs
+# Local Data, PII & Backups
+/data/
+backups/
+*.sql.gz
+*.dump
+*.bak
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Build Output & TypeScript
+.next/
+out/
+dist/
+build/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Logs & Archives
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.tar.xz
+*.tar.gz
+*.zip
 
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
-!.env.production
-
-# vercel
+# Vercel & Editors / OS
 .vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# IDE & editors
 .vscode/
 .idea/
 *.swp
 *.swo
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# test & debug artifacts
+# Test & Debug Artifacts
 scratch/
 .playwright-cli/
 *.test.png

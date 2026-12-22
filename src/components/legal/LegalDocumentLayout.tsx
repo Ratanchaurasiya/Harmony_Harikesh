@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import PageHero from '@/components/common/PageHero';
 import { CONTACT, MEDIA, ROUTES, SITE } from '@/lib/constants';
 

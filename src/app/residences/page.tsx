@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import PageHero from '@/components/common/PageHero';
 import BreadcrumbJsonLd from '@/components/common/BreadcrumbJsonLd';
 import ResidenceConfigurations from '@/components/residences/ResidenceConfigurations';

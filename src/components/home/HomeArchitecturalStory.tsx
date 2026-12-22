@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import ContactTriggerButton from '@/components/contact/ContactTriggerButton';
 import { CONTACT, HIGHLIGHTS, MEDIA, ROUTES, SITE } from '@/lib/constants';
 

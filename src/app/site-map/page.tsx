@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import PageHero from '@/components/common/PageHero';
 import { CONTACT, MAPS_URL, MEDIA, ROUTES, SITE, SITE_URL } from '@/lib/constants';
 

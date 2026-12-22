@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/common/AppLink';
 import { GALLERY, MEDIA, ROUTES, type GalleryCategory } from '@/lib/constants';
 
 const FILTERS: ('All' | GalleryCategory)[] = ['All', 'Architecture', 'Interiors', 'Amenities'];
