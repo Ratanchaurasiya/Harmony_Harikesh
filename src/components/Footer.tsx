@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from '@/components/common/AppLink';
 import { usePathname } from 'next/navigation';
 import { useContactModal } from '@/components/contact/ContactModalProvider';
-import DeveloperLogo from '@/components/common/DeveloperLogo';
 import { CONTACT, MAPS_URL, MEDIA, NAV_ITEMS, ROUTES, SITE } from '@/lib/constants';
 
 export default function Footer() {
@@ -74,12 +73,6 @@ export default function Footer() {
               Gujarat&apos;s first iconic project. {SITE.type} with {SITE.features[0]} and {SITE.features[1]} at
               Science City Road, Ahmedabad.
             </p>
-            <div className="mt-6">
-              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#C9A46A]">
-                Developed by {SITE.developer}
-              </p>
-              <DeveloperLogo className="mt-3 h-5 sm:h-6 w-auto opacity-95" />
-            </div>
 
             {/* Quick Direct Connect / Social Channels */}
             <div className="mt-6 flex items-center gap-2.5" aria-label="Connect with Harmony Harikesh">
